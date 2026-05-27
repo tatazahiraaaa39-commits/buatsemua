@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Memory</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  overflow:hidden;
+  height:100vh;
+  background:linear-gradient(135deg,#ff8fab,#ffc2d1,#ffe5ec);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+/* BACKGROUND HATI */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:white;
+  animation:floatUp linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(0.5);
+  }
+  100%{
+    transform:translateY(-120vh) scale(1.5);
+  }
+}
+
+/* CARD */
+.container{
+  width:90%;
+  max-width:500px;
+  z-index:10;
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border-radius:30px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  animation:fade 1s ease;
+}
+
+.hidden{
+  display:none;
+}
+
+h1{
+  margin-bottom:15px;
+  font-size:38px;
+}
+
+p{
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+button{
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+}
+
+/* FOTO */
+.slider{
+  width:100%;
+  height:300px;
+  overflow:hidden;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+.slide{
+  display:none;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+.slide.active{
+  display:block;
+}
+
+/* VIDEO */
+.video-box video{
+  width:100%;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+/* KARTUN */
+.cartoon{
+  position:absolute;
+  bottom:10px;
+  right:20px;
+  width:120px;
+  animation:jump 2s infinite;
+}
+
+@keyframes jump{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+audio{
+  width:100%;
+  margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- KARTUN -->
+<img src="https://cdn-icons-png.flaticon.com/512/742/742751.png" class="cartoon">
+
+<div class="container">
+
+  <!-- PAGE 1 : MUSIC -->
+  <div class="card" id="page1">
+
+    <h1>Favorite Song 🎵</h1>
+
+    <p>
+      Lagu ini buat nemenin semua kenangan kita ❤️
+    </p>
+
+    <audio controls autoplay loop>
+      <!-- GANTI DENGAN LAGU -->
+      <source src="Hindia - everything u are [lB8ASupNtlw].mp3" type="audio/mp3">
+    </audio>
+
+    <br><br>
+
+    <button onclick="nextPage(1,2)">
+      Lanjut 💖
+    </button>
+
+  </div>
+
+  <!-- PAGE 2 : HELLO -->
+  <div class="card hidden" id="page2">
+
+    <h1>Hello ✨</h1>
+
+    <p>
+      Ada sesuatu spesial buat kalian...
+    </p>
+
+    <button onclick="nextPage(2,3)">
+      Buka 💌
+    </button>
+
+  </div>
+
+  <!-- PAGE 3 : UCAPAN -->
+  <div class="card hidden" id="page3">
+
+    <h1>Untuk Teman-Temanku 🌸</h1>
+
+    <p>
+      Hai semuanya ini buat kalian di baca yah,maaf aku blum pro bikin web jdi seadanya yah,
+      “Terima kasih untuk semua hal baik yang pernah kalian kasih ke aku.
+         Terima kasih udah hadir, nemenin, bantu, dengerin cerita, dan bikin banyak hari terasa lebih ringan.
+          Mungkin aku belum bisa bales semuanya, tapi aku bener-bener bersyukur pernah kenal dan punya teman seperti kalian. 
+          Semoga apa pun yang kalian jalani nanti selalu dipermudah dan dipenuhi hal-hal baik 🤍” 
+    </p>
+
+    <button onclick="nextPage(3,4)">
+      Lihat Foto 📸
+    </button>
+
+  </div>
+
+  <!-- PAGE 4 : FOTO -->
+  <div class="card hidden" id="page4">
+
+    <h1>Foto Kenangan 📷</h1>
+
+    <div class="slider">
+
+      <!-- GANTI FOTO -->
+      <img src="karta.jpg" class="slide active">
+      <img src="idh.jpeg" class="slide">
+      <img src="well.jpg" class="slide">
+
+    </div>
+
+    <br>
+
+    <button onclick="prevSlide()">⬅</button>
+    <button onclick="nextSlide()">➡</button>
+
+    <br><br>
+
+    <button onclick="nextPage(4,5)">
+      Lihat Video 🎥
+    </button>
+
+  </div>
+
+  <!-- PAGE 5 : VIDEO -->
+  <div class="card hidden" id="page5">
+
+    <h1>Video Kenangan 🎬</h1>
+
+    <div class="video-box">
+
+      <!-- GANTI VIDEO -->
+      <video controls>
+        <source src="vidkenangan.MP4" type="video/mp4">
+      </video>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* PAGE */
+function nextPage(hide,show){
+
+  document.getElementById("page"+hide).classList.add("hidden");
+
+  document.getElementById("page"+show).classList.remove("hidden");
+
+}
+
+/* HEART */
+function createHeart(){
+
+  const heart=document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML="❤";
+
+  heart.style.left=Math.random()*100+"vw";
+
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+
+  heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },6000);
+}
+
+setInterval(createHeart,300);
+
+/* SLIDE FOTO */
+let slides=document.querySelectorAll(".slide");
+
+let index=0;
+
+function showSlide(i){
+
+  slides.forEach(slide=>slide.classList.remove("active"));
+
+  slides[i].classList.add("active");
+
+}
+
+function nextSlide(){
+
+  index++;
+
+  if(index>=slides.length){
+    index=0;
+  }
+
+  showSlide(index);
+
+}
+
+function prevSlide(){
+
+  index--;
+
+  if(index<0){
+    index=slides.length-1;
+  }
+
+  showSlide(index);
+
+}
+
+setInterval(nextSlide,4000);
+
+</script>
+
+</body>
+</html>
